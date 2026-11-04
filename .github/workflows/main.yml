@@ -1,0 +1,23 @@
+name: Show-Cybera-Hostname
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hostname:
+    runs-on: self-hosted
+
+    steps:
+      - name: Show server identity
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.CYBERA_HOST }}
+          username: ${{ secrets.CYBERA_USERNAME }}
+          key: ${{ secrets.CYBERA_RSA }}
+          port: 22
+          script: |
+            echo "Hostname: $(hostname)"
+            echo "FQDN: $(hostname -f)"
+            echo "User: $(whoami)"
+            echo "Internal IP: $(hostname -I | awk '{print $1}')"
+            echo "Public IP: $(curl -s https://ifconfig.me | sed 's/./& /g')"
