@@ -12,7 +12,7 @@
     .home-grid {
         display: grid;
         gap: 1rem;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 
     @media (min-width: 52rem) {
