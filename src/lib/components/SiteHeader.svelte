@@ -3,7 +3,6 @@
 	import { resolve } from '$app/paths';
 	import {DISCORD_URL, LINKEDIN_URL, INSTAGRAM_URL, EMAIL_ADDRESS } from '$lib/links';
 	import logo from "$lib/assets/logo.svg";
-
 	import TickerBar, { type TickerMessage } from './TickerBar.svelte';
 	import AdminNav from './AdminNav.svelte';
 
@@ -106,7 +105,7 @@
 					>Events</a
 				>
 				<a href={resolve('/about')} aria-current={current === '/about' ? 'page' : undefined}
-					>About</a
+					>Members</a
 				>
 				<a href={resolve('/blog')} aria-current={current === '/blog' ? 'page' : undefined}>Blog</a>
 			</nav>
@@ -161,7 +160,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 0.4rem 1.25rem;
+		padding: 0.5rem 1.25rem;
 	}
 
 	.ticker-socials {
