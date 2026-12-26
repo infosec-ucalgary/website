@@ -1,2 +1,6 @@
-<h1>Writeup</h1>
-<!-- TODO: render blog_posts.content_markdown, scoped/sandboxed per-post custom_css -->
+<script lang="ts">
+	let { data } = $props();
+</script>
+
+<h1>{data.post.name}</h1>
+<div class="prose whitespace-pre-wrap">{data.post.content}</div>
